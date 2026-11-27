@@ -48,6 +48,14 @@
   .footer { text-align:center; margin-top:30px; font-size:13px; color:#5b6b8c; }
   .footer a { color:#2563eb; text-decoration:none; }
   .footer a:hover { text-decoration:underline; }
+  /* 作品截图 */
+  .shot-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-top:16px; }
+  .shot-grid .shot { border:1px solid #e5e9f2; border-radius:12px; overflow:hidden; background:#f7f9fc; }
+  .shot-grid .shot img { width:100%; display:block; }
+  .shot-grid .shot figcaption { font-size:12px; color:#5b6b8c; padding:8px 10px; text-align:center; }
+  .qr-box { display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:16px; }
+  .qr-box .qr { width:160px; height:160px; border:1px solid #e5e9f2; border-radius:14px; overflow:hidden; flex:none; }
+  .qr-box .qr img { width:100%; height:100%; display:block; }
   @media(max-width:560px){ .page { padding:20px 14px 36px; } }
 </style>
 </head>
@@ -315,12 +323,26 @@
     <div class="tech"><b>技术栈：</b>微信原生小程序 · 本地 Storage · 云开发仅用于体验码校验 · 19 个页面 · 5 个底部 Tab</div>
 
     <div class="feat" style="margin-top:10px;">
+      <h3>界面预览</h3>
+      <div class="shot-grid">
+        <figure class="shot"><img src="https://aka.doubaocdn.com/s/8HmlPIZmFV" alt="随礼漫记 欢迎引导页" loading="lazy"><figcaption>欢迎引导 · 30 秒上手</figcaption></figure>
+        <figure class="shot"><img src="https://aka.doubaocdn.com/s/gDg5ZbIQ2Z" alt="随礼漫记 首页明细" loading="lazy"><figcaption>首页 · 收支明细</figcaption></figure>
+        <figure class="shot"><img src="https://aka.doubaocdn.com/s/F9tK2fa9BO" alt="随礼漫记 统计汇总" loading="lazy"><figcaption>统计 · 分场景 / 分姓名汇总</figcaption></figure>
+        <figure class="shot"><img src="https://aka.doubaocdn.com/s/IP8qohmx1A" alt="随礼漫记 我的页面" loading="lazy"><figcaption>我的 · 金币与功能入口</figcaption></figure>
+        <figure class="shot"><img src="https://aka.doubaocdn.com/s/Ap0E2YsBRu" alt="随礼漫记 典故卡收集" loading="lazy"><figcaption>典故卡 · 集卡解锁功能</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="feat" style="margin-top:10px;">
       <h3>使用方式（无需登录，打开即用）</h3>
-      <ul>
-        <li>微信扫码：扫描下方小程序码，或在微信搜索小程序「随礼漫记」进入</li>
-        <li>AppID：<span style="font-family:var(--mono,monospace);">wxefd9b995473fa64d</span>（开发者工具可凭此检索）</li>
-        <li>内测体验码（可选）：长期内测名额一码一微信，激活后解锁全部在线功能；入口：我的 → 设置 → 连点最底部版本号 5 次 → 输入体验码</li>
-      </ul>
+      <div class="qr-box">
+        <figure class="qr"><img src="https://aka.doubaocdn.com/s/iZ9MWViBDG" alt="随礼漫记 小程序码" loading="lazy"></figure>
+        <ul style="flex:1;min-width:220px;">
+          <li>微信扫码：扫描左侧小程序码，或在微信搜索小程序「随礼漫记」进入</li>
+          <li>AppID：<span style="font-family:var(--mono,monospace);">wxefd9b995473fa64d</span>（开发者工具可凭此检索）</li>
+          <li>内测体验码（可选）：长期内测名额一码一微信，激活后解锁全部在线功能；入口：我的 → 设置 → 连点最底部版本号 5 次 → 输入体验码</li>
+        </ul>
+      </div>
     </div>
   </div>
 
