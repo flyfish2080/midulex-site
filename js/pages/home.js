@@ -19,6 +19,20 @@ Pages.home = (() => {
     { bottleType: 'offer', category: '物资借用', currentRegion: '南京 · 鼓楼区', waterName: '长江', arrived: true, etaMin: 0, arriveTime: Date.now() - 20 * 60000 }
   ];
 
+  // 演示捞瓶池：无后端时，点击“捞一只”随机弹出其中一条（仅演示，不与他人互通）
+  const DEMO_POOL = [
+    { bottleType: 'help', category: '生活帮助', nickname: '浔阳过客', province: '江西', city: '九江', region: '浔阳区', waterName: '长江', content: '家里灯泡坏了想换，登高不太方便，有住附近的朋友能搭把手吗？', _drift: { flow: '自西向东', velocity: '中速', region: '浔阳区江面' } },
+    { bottleType: 'help', category: '学习辅导', nickname: '东湖家长', province: '江西', city: '南昌', region: '东湖区', waterName: '赣江', content: '孩子上初二，数学几何题卡壳，想请教讲题思路，周末有空均可。', _drift: { flow: '自南向北', velocity: '平缓', region: '东湖沿岸' } },
+    { bottleType: 'help', category: '物资借用', nickname: '武昌搬家人', province: '湖北', city: '武汉', region: '武昌区', waterName: '长江', content: '搬家临时缺一辆小推车，用完当天归还，感谢。', _drift: { flow: '自西向东', velocity: '较快', region: '武昌江面' } },
+    { bottleType: 'help', category: '陪伴倾听', nickname: '岳麓晚风', province: '湖南', city: '长沙', region: '岳麓区', waterName: '湘江', content: '最近压力有点大，想找个愿意听我聊聊的人，不评判那种。', _drift: { flow: '自南向北', velocity: '平缓', region: '岳麓山下' } },
+    { bottleType: 'help', category: '生活帮助', nickname: '鼓楼收件人', province: '江苏', city: '南京', region: '鼓楼区', waterName: '长江', content: '快递到了但人在单位，想请同小区邻居帮忙代收一下。', _drift: { flow: '自西向东', velocity: '中速', region: '鼓楼河段' } },
+    { bottleType: 'offer', category: '技能交换', nickname: '天河修理工', province: '广东', city: '广州', region: '天河区', waterName: '珠江', content: '会修简单家电和水电小毛病，附近有需要可以留言，互相帮忙。', _drift: { flow: '自西向东', velocity: '中速', region: '珠江新城段' } },
+    { bottleType: 'offer', category: '学习辅导', nickname: '濂溪学姐', province: '江西', city: '九江', region: '濂溪区', waterName: '长江', content: '英语六级已过，可帮忙练口语、改作文，换你教我做家常菜也行。', _drift: { flow: '自西向东', velocity: '平缓', region: '濂溪河段' } },
+    { bottleType: 'offer', category: '生活帮助', nickname: '青云谱热心人', province: '江西', city: '南昌', region: '青云谱区', waterName: '赣江', content: '周末有空，能帮老人教用智能手机、挂号查公交。', _drift: { flow: '自南向北', velocity: '平缓', region: '青云谱沿岸' } },
+    { bottleType: 'offer', category: '物资借用', nickname: '江汉邻居', province: '湖北', city: '武汉', region: '江汉区', waterName: '长江', content: '有闲置折叠桌、雨伞可借，附近自取，用完还回即可。', _drift: { flow: '自西向东', velocity: '中速', region: '汉口河段' } },
+    { bottleType: 'offer', category: '陪伴倾听', nickname: '玄武夜跑者', province: '江苏', city: '南京', region: '玄武区', waterName: '长江', content: '喜欢散步聊天，晚饭后可陪走一段，听听彼此的烦心事。', _drift: { flow: '自西向东', velocity: '较慢', region: '玄武湖周边' } }
+  ];
+
   // 各背景素材的安全水面范围（占画面百分比：左/右/上/下），瓶子只在该区域内出现，避免漂到岸上
   const WATER_ZONES = {
     default: { l: 12, r: 88, t: 20, b: 92 },
@@ -55,8 +69,11 @@ Pages.home = (() => {
     return m ? `约 ${h} 小时 ${m} 分后` : `约 ${h} 小时后`;
   }
 
-  function detailModal(b) {
+  function detailModal(b, isDemo = false) {
     const isHelp = b.bottleType === 'help';
+    const contentHtml = b.content
+      ? `<div class="bottle-content" style="margin:14px 0">${esc(b.content)}</div>`
+      : `<div class="bottle-content content-mask" style="margin:14px 0">🫙 瓶中纸条尚未开启，进入对接后可见内容</div>`;
     openModal(`
       <h3>${isHelp ? '需求漂流瓶' : '援手漂流瓶'}</h3>
       <div class="bottle-top">
@@ -64,7 +81,7 @@ Pages.home = (() => {
         <span class="badge cat">${esc(b.category)}</span>
         <span class="bottle-author">发布者：${esc(b.nickname)}</span>
       </div>
-      <div class="bottle-content content-mask" style="margin:14px 0">🫙 瓶中纸条尚未开启，进入对接后可见内容</div>
+      ${contentHtml}
       <div class="bottle-meta" style="margin-bottom:6px">
         <span>📍 ${esc(b.province)}${b.city ? ' · ' + esc(b.city) : ''}</span>
         <span>🌊 ${esc(b.waterName)} · ${esc(b._drift.flow)} · ${esc(b._drift.velocity)}</span>
@@ -76,13 +93,15 @@ Pages.home = (() => {
       </div>`);
 
     document.getElementById('btn-pass').onclick = async () => {
-      const res = await apiPost('/bottle/handle', { openid: state.me.openid, bottleId: b._id, action: 'pass' });
+      if (isDemo) { closeModal(); toast('已放回水中'); return; }
+      const res = await apiPost('/bottle/handle', { openid: (state.me && state.me.openid) || '', bottleId: b._id, action: 'pass' });
       if (res.success) { toast('已放回水中'); closeModal(); refresh(); }
       else toast(res.message);
     };
     document.getElementById('btn-accept').onclick = async () => {
+      if (isDemo) { toast('演示环境，暂未开放一对一对接'); return; }
       const res = await apiPost('/bottle/handle', {
-        openid: state.me.openid, bottleId: b._id, action: 'help', helperName: state.me.nickname
+        openid: (state.me && state.me.openid) || '', bottleId: b._id, action: 'help', helperName: state.me && state.me.nickname
       });
       if (res.success) { closeModal(); navigate('#/chat/' + b._id); }
       else toast(res.message);
@@ -110,14 +129,25 @@ Pages.home = (() => {
   }
 
   async function drawOne() {
-    const res = await apiPost('/bottle/draw', { openid: state.me.openid, ...state.region });
-    if (!res.success || !res.data) { toast(res.message || '暂无可捞的漂流瓶'); return; }
-    bottleAnimation('scoop', '瓶子浮出水面…', () => detailModal(res.data));
+    const openid = (state.me && state.me.openid) || '';
+    const res = await apiPost('/bottle/draw', { openid, ...state.region });
+    if (res.success && res.data) {
+      bottleAnimation('scoop', '瓶子浮出水面…', () => detailModal(res.data));
+      return;
+    }
+    // 静态演示兜底：从内置演示池随机捞一条
+    const b = DEMO_POOL[Math.floor(Math.random() * DEMO_POOL.length)];
+    bottleAnimation('scoop', '瓶子浮出水面…', () => detailModal(b, true));
   }
 
   async function publish(form) {
-    const res = await apiPost('/bottle/publish', { openid: state.me.openid, ...state.region, ...form });
-    if (!res.success) { toast(res.message); return; }
+    const openid = (state.me && state.me.openid) || '';
+    const res = await apiPost('/bottle/publish', { openid, ...state.region, ...form });
+    if (!res.success) {
+      // 无后端演示兜底：不真正落库，播放丢瓶动画并提示
+      bottleAnimation('drop', '漂流瓶已顺水漂出…', () => toast('演示环境，瓶子未真正保存'));
+      return;
+    }
     bottleAnimation('drop', '漂流瓶已顺水漂出…', async () => {
       toast('发布成功，+3 积分');
       await refresh();
