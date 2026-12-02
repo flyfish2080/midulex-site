@@ -40,7 +40,8 @@ Pages.home = (() => {
   }
 
   function loadForecast() {
-    return apiGet('/bottle/forecast?' + qs({ openid: state.me.openid, ...state.region }))
+    const openid = (state.me && state.me.openid) || '';
+    return apiGet('/bottle/forecast?' + qs({ openid, ...state.region }))
       .then(res => {
         if (res.success) { stats = res.data.stats; forecast = res.data.forecast || []; }
         else { stats = DEMO_STATS; forecast = DEMO_FORECAST; }
