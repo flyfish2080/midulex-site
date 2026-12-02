@@ -8,6 +8,17 @@ Pages.home = (() => {
   const POLL_INTERVAL = 20000; // 首页定时刷新水域统计，模拟瓶子持续漂动
   let pollTimer = null;
 
+  // 静态演示兜底：后端接口不可用时，用以下示例瓶填充水面与预告列表（仅展示，不可真实对接）
+  const DEMO_STATS = { total: 12, help: 6, offer: 6, arrived: 5, approaching: 7 };
+  const DEMO_FORECAST = [
+    { bottleType: 'help', category: '生活帮助', currentRegion: '九江 · 浔阳区', waterName: '长江', arrived: true, etaMin: 0, arriveTime: Date.now() - 12 * 60000 },
+    { bottleType: 'offer', category: '技能交换', currentRegion: '南昌 · 东湖区', waterName: '赣江', arrived: false, etaMin: 18, arriveTime: Date.now() + 18 * 60000 },
+    { bottleType: 'help', category: '学习辅导', currentRegion: '武汉 · 武昌区', waterName: '长江', arrived: false, etaMin: 35, arriveTime: Date.now() + 35 * 60000 },
+    { bottleType: 'offer', category: '生活帮助', currentRegion: '广州 · 天河区', waterName: '珠江', arrived: true, etaMin: 0, arriveTime: Date.now() - 8 * 60000 },
+    { bottleType: 'help', category: '陪伴倾听', currentRegion: '长沙 · 岳麓区', waterName: '湘江', arrived: false, etaMin: 52, arriveTime: Date.now() + 52 * 60000 },
+    { bottleType: 'offer', category: '物资借用', currentRegion: '南京 · 鼓楼区', waterName: '长江', arrived: true, etaMin: 0, arriveTime: Date.now() - 20 * 60000 }
+  ];
+
   // 各背景素材的安全水面范围（占画面百分比：左/右/上/下），瓶子只在该区域内出现，避免漂到岸上
   const WATER_ZONES = {
     default: { l: 12, r: 88, t: 20, b: 92 },
@@ -30,7 +41,10 @@ Pages.home = (() => {
 
   function loadForecast() {
     return apiGet('/bottle/forecast?' + qs({ openid: state.me.openid, ...state.region }))
-      .then(res => { if (res.success) { stats = res.data.stats; forecast = res.data.forecast || []; } });
+      .then(res => {
+        if (res.success) { stats = res.data.stats; forecast = res.data.forecast || []; }
+        else { stats = DEMO_STATS; forecast = DEMO_FORECAST; }
+      });
   }
 
   function fmtEta(min) {
