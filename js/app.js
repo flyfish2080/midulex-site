@@ -209,8 +209,19 @@ function renderTopWater() {
   el.innerHTML = `🌊 <b>${esc(state.water.name)}</b> · ${esc(state.water.flow)} · ${esc(state.water.velocity)}`;
 }
 
+/* ---------- 平台探测：给 body 打标记，供 CSS / JS 按手机、桌面分支 ---------- */
+function detectPlatform() {
+  const ua = navigator.userAgent || '';
+  const isMobile = /Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(ua);
+  document.body.classList.toggle('is-mobile', isMobile);
+  document.body.classList.toggle('is-desktop', !isMobile);
+  return { isMobile, isDesktop: !isMobile };
+}
+const platform = detectPlatform();
+
 /* ---------- 初始化 ---------- */
 async function init() {
+  detectPlatform();
   const openid = getOpenid();
 
   const login = await apiPost('/user/login', { openid });
@@ -233,7 +244,12 @@ async function init() {
     localStorage.setItem('yz_region', JSON.stringify(state.region));
   }
   applyTheme(water.theme);
-  setupWaterBackground(water);
+  if (platform.isMobile) {
+    // 手机端直接使用波浪动画背景，跳过易在微信内核中途报错的视频，兼顾兼容与流量
+    startFallbackWaves(water);
+  } else {
+    setupWaterBackground(water);
+  }
   renderTopWater();
 
   window.addEventListener('hashchange', router);
