@@ -195,7 +195,7 @@ function parseHash() {
 
 function router() {
   const { name, param } = parseHash();
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.route === name));
+  document.querySelectorAll('.nav a, .mobile-tabbar a').forEach(a => a.classList.toggle('active', a.dataset.route === name));
   const view = document.getElementById('view');
   view.innerHTML = '';
   routes[name].render(param);
