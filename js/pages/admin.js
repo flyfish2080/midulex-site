@@ -181,26 +181,21 @@ Pages.admin = (() => {
   function renderAdmin() {
     const view = document.getElementById('view');
     view.innerHTML = `
-      <div class="layout">
-        <div class="col-left">
-          <div class="card">
-            <div class="mine-tabs">
-              <button data-tab="users" class="${activeTab === 'users' ? 'on' : ''}">用户</button>
-              <button data-tab="bottles" class="${activeTab === 'bottles' ? 'on' : ''}">漂流瓶</button>
-              <button data-tab="reports" class="${activeTab === 'reports' ? 'on' : ''}">举报队列</button>
-            </div>
-            <div id="admin-list"></div>
-          </div>
-        </div>
-        <div class="col-right">
-          <div class="card">
-            <h3>后台说明</h3>
-            <p style="font-size:12px;color:var(--muted,#888);line-height:1.7">在此查看站内用户、漂流瓶与举报线索，可执行封禁 / 解封、删除违规瓶、处置举报等操作。操作仅限管理员，请勿泄露密钥。</p>
-            <button class="btn" id="btn-admin-logout" style="margin-top:12px;color:#888;border-color:#888;background:transparent">退出后台</button>
-          </div>
-        </div>
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <div class="admin-side-title">管理后台</div>
+          <nav class="admin-menu">
+            <button data-tab="users" class="${activeTab === 'users' ? 'on' : ''}">👤 用户</button>
+            <button data-tab="bottles" class="${activeTab === 'bottles' ? 'on' : ''}">🫙 漂流瓶</button>
+            <button data-tab="reports" class="${activeTab === 'reports' ? 'on' : ''}">🚩 举报队列</button>
+          </nav>
+          <button class="btn admin-logout" id="btn-admin-logout">退出后台</button>
+        </aside>
+        <section class="admin-content">
+          <div class="card"><div id="admin-list"></div></div>
+        </section>
       </div>`;
-    document.querySelectorAll('.mine-tabs button').forEach(btn => {
+    document.querySelectorAll('.admin-menu button').forEach(btn => {
       btn.onclick = () => { activeTab = btn.dataset.tab; renderAdmin(); loadList(); };
     });
     document.getElementById('btn-admin-logout').onclick = () => {
