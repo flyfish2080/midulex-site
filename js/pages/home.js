@@ -185,23 +185,6 @@ Pages.home = (() => {
       </div>`;
   }
 
-  function statsCard() {
-    const m = state.me || {};
-    return `
-      <div class="card" id="right-stats-card">
-        <h3 class="collapse-toggle">
-          <span>我的缘助值</span>
-          <span class="chevron">▾</span>
-        </h3>
-        <div class="collapse-body">
-          <div class="stat-row">
-            <div class="stat"><div class="num">${m.points || 0}</div><div class="lbl">积分</div></div>
-            <div class="stat"><div class="num">${m.drawChance || 0}</div><div class="lbl">抽奖机会</div></div>
-          </div>
-        </div>
-      </div>`;
-  }
-
   function bindPublish() {
     let type = 'help';
     const sw = document.getElementById('type-switch');
@@ -224,27 +207,25 @@ Pages.home = (() => {
     renderBottleField();
   }
 
-  // 手机端栏目顺序：捞瓶 hero → 我的缘助值 → 附近水域预告 → 发布瓶（桌面端保持双列，不重排）
+  // 手机端栏目顺序：捞瓶 hero → 附近水域预告 → 发布瓶（桌面端保持双列，不重排）
   function reorderMobile() {
     if (!platform.isMobile) return;
     const layout = document.querySelector('.layout');
     if (!layout) return;
     const hero = layout.querySelector('.hero');
-    const stats = document.getElementById('right-stats-card');
     const forecast = document.getElementById('forecast-card');
     const publish = document.getElementById('publish-card');
-    if (hero && stats && forecast && publish) {
-      [hero, stats, forecast, publish].forEach(el => layout.appendChild(el));
+    if (hero && forecast && publish) {
+      [hero, forecast, publish].forEach(el => layout.appendChild(el));
     }
   }
 
   async function refresh() {
     await refreshStats();
     const right = document.getElementById('col-right');
-    if (right) right.innerHTML = publishCard() + statsCard();
+    if (right) right.innerHTML = publishCard();
     bindPublish();
     bindCollapse('publish-card', 'yz_publish_collapsed');
-    bindCollapse('right-stats-card', 'yz_right_stats_collapsed');
     reorderMobile();
   }
 
