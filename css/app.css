@@ -378,3 +378,29 @@ body {
 .card.collapsed .collapse-toggle { margin-bottom: 0; }
 .card.collapsed .collapse-body { display: none; }
 .card.collapsed .chevron { transform: rotate(-90deg); }
+
+/* ===== 手机端适配：.is-mobile 仅对手机/平板生效，桌面窄窗不受影响 ===== */
+.is-mobile .topbar { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+.is-mobile .brand-sub { display: none; }
+.is-mobile .nav { margin-left: 0; flex: 1; gap: 2px; }
+.is-mobile .nav a { padding: 7px 12px; font-size: 14px; }
+.is-mobile .topbar-water { display: none; }
+
+.is-mobile .view { padding: 16px 14px; }
+.is-mobile .layout { gap: 14px; }
+.is-mobile .col-left, .is-mobile .col-right { gap: 14px; }
+.is-mobile .card { padding: 16px; border-radius: 16px; }
+
+.is-mobile .hero { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; }
+.is-mobile .hero-actions { width: 100%; }
+.is-mobile .hero-actions .btn { width: 100%; }
+
+.is-mobile .btn { min-height: 44px; }
+.is-mobile .field input,
+.is-mobile .field select,
+.is-mobile .field textarea { min-height: 44px; }
+
+.is-mobile .chat-head { flex-wrap: wrap; gap: 8px; }
+.is-mobile .msg { max-width: 82%; }
+.is-mobile .chat-input { gap: 10px; }
+.is-mobile .conv-item { gap: 12px; padding: 14px 0; }
