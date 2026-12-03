@@ -1,4 +1,4 @@
-/* ===== 我的：资料 / 积分抽奖 / 瓶子记录 ===== */
+/* ===== 我的：资料 / 缘助值 / 瓶子记录 ===== */
 window.Pages = window.Pages || {};
 
 Pages.mine = (() => {
@@ -10,26 +10,17 @@ Pages.mine = (() => {
     if (res.success) state.me = res.data;
   }
 
-  async function lottery() {
-    const res = await apiPost('/points/draw', { openid: state.me.openid });
-    if (!res.success) return toast(res.message);
-    toast(`抽奖成功，获得 ${res.data.prize} 积分`);
-    await refreshMe();
-    renderStats();
-  }
-
   function renderStats() {
     const m = state.me || {};
     const el = document.getElementById('stats-card');
     if (!el) return;
     el.innerHTML = `
+      <h3>我的缘助值</h3>
       <div class="stat-row">
         <div class="stat"><div class="num">${m.points || 0}</div><div class="lbl">积分</div></div>
         <div class="stat"><div class="num">${m.drawChance || 0}</div><div class="lbl">抽奖机会</div></div>
       </div>
-      <button class="btn block" id="btn-lottery" ${(m.drawChance || 0) <= 0 ? 'disabled' : ''} style="margin-top:16px">积分抽奖</button>
-      <p style="font-size:12px;color:var(--muted,#888);line-height:1.6;margin-top:12px">积分仅为站内虚拟成长值，不可充值、不可兑换现金或实物，不具备现金价值；抽奖机会仅由完成一次对接获得。</p>`;
-    document.getElementById('btn-lottery').onclick = lottery;
+      <p style="font-size:12px;color:var(--muted,#888);line-height:1.6;margin-top:12px">积分仅为站内虚拟成长值，不可充值、不可兑换现金或实物；抽奖机会由完成一次对接获得。</p>`;
   }
 
   function bottleRow(b) {
