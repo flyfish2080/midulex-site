@@ -224,6 +224,20 @@ Pages.home = (() => {
     renderBottleField();
   }
 
+  // 手机端栏目顺序：捞瓶 hero → 我的缘助值 → 附近水域预告 → 发布瓶（桌面端保持双列，不重排）
+  function reorderMobile() {
+    if (!platform.isMobile) return;
+    const layout = document.querySelector('.layout');
+    if (!layout) return;
+    const hero = layout.querySelector('.hero');
+    const stats = document.getElementById('right-stats-card');
+    const forecast = document.getElementById('forecast-card');
+    const publish = document.getElementById('publish-card');
+    if (hero && stats && forecast && publish) {
+      [hero, stats, forecast, publish].forEach(el => layout.appendChild(el));
+    }
+  }
+
   async function refresh() {
     await refreshStats();
     const right = document.getElementById('col-right');
@@ -231,6 +245,7 @@ Pages.home = (() => {
     bindPublish();
     bindCollapse('publish-card', 'yz_publish_collapsed');
     bindCollapse('right-stats-card', 'yz_right_stats_collapsed');
+    reorderMobile();
   }
 
   // 依据统计数生成瓶群：真实预告瓶优先，其余按需求/援手、已到达/临近比例补齐
