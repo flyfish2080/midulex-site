@@ -169,6 +169,7 @@ const routes = {
   messages: { render: () => Pages.messages.render() },
   chat: { render: id => Pages.chat.render(id) },
   mine: { render: () => Pages.mine.render() },
+  admin: { render: () => Pages.admin.render() },
   docs: { render: param => Pages.docs.render(param) }
 };
 
