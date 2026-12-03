@@ -137,21 +137,21 @@ function setupWaterBackground(water) {
   video.playbackRate = SPEED_MAP[water.velocity] || 1;
 
   let fallbackStarted = false;
-  const fail = () => {
+  const fail = (reason) => {
     if (fallbackStarted) return;
     fallbackStarted = true;
+    console.warn('[water-bg] fallback:', reason);
     startFallbackWaves(water);
   };
 
-  video.onerror = fail;
-  video.addEventListener('stalled', fail);
-  video.addEventListener('suspend', fail);
+  // 仅在真正的资源/解码错误时回退；缓冲暂停（waiting/stalled/suspend）是临时状态，不切背景
+  video.onerror = () => fail('error');
 
-  // 起播兜底：4 秒内仍未开始播放（手机浏览器拦截自动播放或资源加载失败）则回退波浪画布，避免卡在静态画面
-  const bootTimer = setTimeout(() => { if (video.readyState < 2) fail(); }, 4000);
+  // 起播兜底：4 秒内仍未开始播放（手机浏览器拦截自动播放或资源加载失败）才回退波浪画布；已起播后不再因缓冲暂停回退
+  const bootTimer = setTimeout(() => { if (video.readyState < 2) fail('boot-timeout'); }, 4000);
   video.addEventListener('playing', () => clearTimeout(bootTimer), { once: true });
 
-  video.play().catch(fail);
+  video.play().catch(() => fail('play-reject'));
 }
 
 /* ---------- 卡片折叠 ---------- */
