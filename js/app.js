@@ -1,7 +1,7 @@
 /* ===== 缘助 · 核心：状态 / 请求 / 路由 / 水系背景 ===== */
 
 // 后端 API 地址：留空表示与前端同源；前后端分离部署时填后端 HTTPS 域名，如 https://api.example.com
-const API_BASE = '';
+const API_BASE = 'https://yuanzhu-server-59c6c.containers.snapdeploy.app';
 // 子目录部署前缀：从 <base href> 推导；根目录部署时为空
 const BASE_PREFIX = (document.querySelector('base') && document.querySelector('base').getAttribute('href') || '').replace(/\/$/, '');
 const apiUrl = path => (API_BASE ? API_BASE + '/api' : BASE_PREFIX + '/api') + path;
