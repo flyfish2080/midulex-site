@@ -135,8 +135,22 @@ function setupWaterBackground(water) {
   const raw = water.video || '/assets/video/water.mp4';
   video.src = raw.startsWith('/assets/') ? BASE_PREFIX + raw : raw;
   video.playbackRate = SPEED_MAP[water.velocity] || 1;
-  const fail = () => startFallbackWaves(water);
+
+  let fallbackStarted = false;
+  const fail = () => {
+    if (fallbackStarted) return;
+    fallbackStarted = true;
+    startFallbackWaves(water);
+  };
+
   video.onerror = fail;
+  video.addEventListener('stalled', fail);
+  video.addEventListener('suspend', fail);
+
+  // 起播兜底：4 秒内仍未开始播放（手机浏览器拦截自动播放或资源加载失败）则回退波浪画布，避免卡在静态画面
+  const bootTimer = setTimeout(() => { if (video.readyState < 2) fail(); }, 4000);
+  video.addEventListener('playing', () => clearTimeout(bootTimer), { once: true });
+
   video.play().catch(fail);
 }
 
