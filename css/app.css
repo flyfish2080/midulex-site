@@ -404,3 +404,23 @@ body {
 .is-mobile .msg { max-width: 82%; }
 .is-mobile .chat-input { gap: 10px; }
 .is-mobile .conv-item { gap: 12px; padding: 14px 0; }
+
+/* ===== 手机端底部 Tab 栏（仅手机显示，桌面隐藏） ===== */
+.mobile-tabbar { display: none; }
+.is-mobile .mobile-tabbar {
+  display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: rgba(4, 22, 31, 0.92); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+}
+.is-mobile .mobile-tabbar a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: var(--muted); text-decoration: none; font-size: 12px; padding: 6px 0;
+}
+.is-mobile .mobile-tabbar a.active { color: var(--accent); }
+.is-mobile .mt-icon { font-size: 20px; line-height: 1; }
+.is-mobile .mt-label { font-size: 11px; }
+
+/* 手机端顶部导航由底部 Tab 接管，隐藏原横排导航；内容留出底部 Tab 高度 */
+.is-mobile .nav { display: none; }
+.is-mobile .view { padding-bottom: 88px; }
